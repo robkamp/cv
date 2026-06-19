@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV – Rob Kamp | Senior Enterprise Architect</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1F3864;
+      --navy-mid: #2d4f8a;
+      --navy-light: #e8ecf4;
+      --accent: #4a7cc1;
+      --accent-light: #c9d8ef;
+      --text: #1a1a2e;
+      --text-light: #555577;
+      --white: #ffffff;
+      --bg: #f7f8fc;
+      --border: #dde3f0;
+    }
+    html { font-size: 15px; scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .cv-wrapper {
+      max-width: 1100px;
+      margin: 2rem auto;
+      background: var(--white);
+      box-shadow: 0 4px 40px rgba(31,56,100,.12);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    /* HEADER */
+    .cv-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .avatar {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      border: 3px solid rgba(255,255,255,.35);
+      background: rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      flex-shrink: 0;
+    }
+    .header-text h1 { font-size: 2rem; font-weight: 700; letter-spacing: -.5px; }
+    .header-text .subtitle { font-size: 1rem; font-style: italic; opacity: .82; margin-top: .3rem; }
+    .header-contact {
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      text-align: right;
+      font-size: .82rem;
+      opacity: .9;
+    }
+    .header-contact a { color: var(--white); text-decoration: none; }
+    .header-contact a:hover { text-decoration: underline; }
+    /* BODY GRID */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 290px 1fr;
+    }
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--navy-light);
+      padding: 2rem 1.5rem;
+      border-right: 1px solid var(--border);
+    }
+    .sidebar-section { margin-bottom: 2rem; }
+    .sidebar-section h3 {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 1rem;
+    }
+    .contact-item {
+      display: flex;
+      gap: .6rem;
+      align-items: flex-start;
+      margin-bottom: .55rem;
+      font-size: .82rem;
+    }
+    .contact-item .icon { width: 18px; text-align: center; color: var(--navy); flex-shrink: 0; }
+    /* Skills */
+    .skill-cat-name {
+      font-size: .7rem;
+      font-weight: 600;
+      color: var(--navy);
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin: .8rem 0 .4rem;
+    }
+    .skill-item { display: flex; align-items: center; gap: .5rem; margin-bottom: .3rem; }
+    .skill-name { font-size: .79rem; flex: 1; }
+    .skill-bar { width: 55px; height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; flex-shrink: 0; }
+    .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--navy), var(--accent)); border-radius: 3px; }
+    /* Education */
+    .edu-item { margin-bottom: .9rem; }
+    .edu-title { font-weight: 600; font-size: .82rem; }
+    .edu-inst { font-size: .77rem; color: var(--text-light); }
+    .edu-year { font-size: .73rem; color: var(--accent); font-weight: 500; margin-top: .1rem; }
+    /* Tags */
+    .tag {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--navy);
+      font-size: .71rem;
+      font-weight: 600;
+      padding: .18rem .5rem;
+      border-radius: 20px;
+      margin: .12rem .1rem 0 0;
+    }
+    /* MAIN */
+    .main-content { padding: 2rem 2.5rem; }
+    .main-section { margin-bottom: 2.2rem; }
+    .section-title {
+      font-size: .68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--navy);
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 1.2rem;
+    }
+    .profile-text { font-size: .9rem; line-height: 1.78; }
+    .profile-text + .profile-text { margin-top: .75rem; }
+    .profile-pills { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .profile-pill {
+      background: var(--navy-light);
+      border-left: 3px solid var(--accent);
+      padding: .35rem .8rem;
+      border-radius: 0 6px 6px 0;
+      font-size: .78rem;
+      color: var(--navy);
+      font-weight: 500;
+    }
+    /* Jobs */
+    .job { padding-top: 1.4rem; border-top: 1px solid var(--border); }
+    .job:first-child { border-top: none; padding-top: 0; }
+    .job-header { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; flex-wrap: wrap; }
+    .job-company { font-size: .98rem; font-weight: 700; color: var(--navy); }
+    .job-period {
+      font-size: .76rem;
+      color: var(--accent);
+      font-weight: 600;
+      background: var(--navy-light);
+      padding: .12rem .55rem;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .job-role { font-size: .84rem; font-weight: 500; color: var(--text-light); margin-top: .1rem; }
+    .job-env { font-size: .74rem; color: var(--accent); margin: .3rem 0; font-style: italic; }
+    .job-desc { font-size: .82rem; line-height: 1.72; margin-top: .35rem; }
+    .job-desc ul { padding-left: 1.1rem; margin-top: .25rem; }
+    .job-desc li { margin-bottom: .22rem; }
+    /* Oude werkgeschiedenis */
+    .ow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: .7rem;
+    }
+    .ow-item { background: var(--navy-light); border-radius: 6px; padding: .65rem .85rem; }
+    .ow-top { display: flex; justify-content: space-between; align-items: center; gap: .3rem; margin-bottom: .2rem; }
+    .ow-company { font-weight: 600; font-size: .81rem; color: var(--navy); }
+    .ow-period { font-size: .71rem; color: var(--text-light); white-space: nowrap; }
+    .ow-role { font-size: .77rem; color: var(--accent); font-weight: 500; }
+    /* Responsive */
+    @media (max-width: 720px) {
+      .cv-header { flex-direction: column; text-align: center; }
+      .header-contact { margin-left: 0; text-align: center; }
+      .cv-body { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .main-content { padding: 1.5rem; }
+    }
+    @media print {
+      body { background: white; }
+      .cv-wrapper { box-shadow: none; margin: 0; border-radius: 0; max-width: 100%; }
+      @page { margin: 1.5cm; }
+    }
+  </style>
+</head>
+<body>
+<div class="cv-wrapper">
+
+  <header class="cv-header">
+    <div class="avatar">RK</div>
+    <div class="header-text">
+      <h1>Rob Kamp</h1>
+      <div class="subtitle">Senior Enterprise Architect</div>
+    </div>
+    <div class="header-contact">
+      <span>&#128222;&nbsp;06 - 44 87 44 14</span>
+      <a href="mailto:rob@kamp-consultancy.it">&#9993;&nbsp;rob@kamp-consultancy.it</a>
+      <span>&#128205;&nbsp;Almere</span>
+      <span>&#128100;&nbsp;9 oktober 1966</span>
+    </div>
+  </header>
+
+  <div class="cv-body">
+
+    <aside class="sidebar">
+
+      <div class="sidebar-section">
+        <h3>Kerncompetenties</h3>
+        <div class="skill-cat-name">Enterprise Architectuur</div>
+        <div class="skill-item"><span class="skill-name">Enterprise Architectuur</span><div class="skill-bar"><div class="skill-bar-fill" style="width:100%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">ArchiMate</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">TOGAF / EAF</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Solution Architectuur</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Integratie Architectuur</span><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+        <div class="skill-cat-name">Methoden &amp; Frameworks</div>
+        <div class="skill-item"><span class="skill-name">SAFe / Agile</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">ITIL</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Scrum</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">BiSL / ASL</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Prince2</span><div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div></div>
+        <div class="skill-cat-name">Technologie</div>
+        <div class="skill-item"><span class="skill-name">API's &amp; Integratie</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Cloud platforms</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Data &amp; Analytics</span><div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">ArchiMate modelleren</span><div class="skill-bar"><div class="skill-bar-fill" style="width:95%"></div></div></div>
+        <div class="skill-cat-name">Leiderschap</div>
+        <div class="skill-item"><span class="skill-name">Architecten aansturen</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Stakeholder mgmt</span><div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+        <div class="skill-item"><span class="skill-name">Coaching &amp; mentoring</span><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Opleidingen</h3>
+        <div class="edu-item">
+          <div class="edu-title">Informatica</div>
+          <div class="edu-inst">Hogeschool van Utrecht</div>
+          <div class="edu-year">1984 – 1989 &middot; HBO</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Informatica (propedeuse)</div>
+          <div class="edu-inst">Universiteit van Amsterdam</div>
+          <div class="edu-year">1989</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">HEAO (propedeuse)</div>
+          <div class="edu-inst">LOI</div>
+          <div class="edu-year">1993</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Business Administration</div>
+          <div class="edu-inst">LOI</div>
+          <div class="edu-year">1995 &middot; HBO</div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Certificeringen</h3>
+        <span class="tag">ArchiMate Practitioner</span>
+        <span class="tag">Open Group #2618</span>
+        <span class="tag">SAFe 2</span>
+      </div>
+
+      <div class="sidebar-section">
+        <h3>Persoonlijk</h3>
+        <div class="contact-item"><span class="icon">&#9733;</span><span>ECF niveau 4 in Architecture Design, Technology Trend Monitoring &amp; Innovating</span></div>
+        <div class="contact-item"><span class="icon">&#9673;</span><span>Belbin: Vormer &amp; Brononderzoeker</span></div>
+        <div class="contact-item"><span class="icon">&#128149;</span><span>Getrouwd met Puck &mdash; vader van Emma</span></div>
+        <div class="contact-item"><span class="icon">&#9917;</span><span>Hockey, tennis, squash</span></div>
+        <div class="contact-item"><span class="icon">&#128218;</span><span>D&amp;D, koken, lezen, films</span></div>
+        <div class="contact-item"><span class="icon">&#127358;</span><span>Vrijwilliger CoderDojo</span></div>
+      </div>
+
+    </aside>
+
+    <main class="main-content">
+
+      <section class="main-section">
+        <h2 class="section-title">Profiel</h2>
+        <p class="profile-text">Senior Enterprise Architect met meer dan 35 jaar ervaring in het verbinden van bedrijfsdoelen aan IT-oplossingen &mdash; van strategie tot uitvoering, van luchtvaarttechnologie (KLM/Air France) tot waterinfrastructuur (Vitens) en financi&euml;le dienstverlening.</p>
+        <p class="profile-text">De kracht ligt in het snel doorgronden van complexe, veelzijdige omgevingen en het omzetten van die analyse naar architecturen die organisaties &eacute;cht verder helpen. Niet alleen op papier, maar ook in de aansturing van architecten, het begeleiden van projectteams en het bewaken van kwaliteit in de uitvoering.</p>
+        <div class="profile-pills">
+          <div class="profile-pill">Enterprise Architect</div>
+          <div class="profile-pill">Domein Architect</div>
+          <div class="profile-pill">Solution- &amp; Integratiearchitect</div>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <h2 class="section-title">Werkervaring</h2>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-company">KLM / Air France-KLM</div>
+            <div class="job-period">jun 2016 &ndash; heden</div>
+          </div>
+          <div class="job-role">Senior Enterprise Architect</div>
+          <div class="job-env">Luchtvaart &middot; MRO &middot; Finance &middot; HR &middot; IT-transformatie</div>
+          <div class="job-desc">
+            <ul>
+              <li>Enterprise- en domeinarchitect op meerdere programma&rsquo;s binnen KLM en Air France-KLM, waaronder Aircraft Parts Management (Engineering &amp; MRO), Finance transformatie en HR-systemen.</li>
+              <li>Opstellen en bewaken van doelarchitecturen en architectuurkaders voor complexe IT-domeinen in een internationale, multi-stakeholder omgeving.</li>
+              <li>Aansturen en coachen van architecten (enterprise, oplossing en data); verantwoordelijk voor kwaliteitsborging van architectuuruitkomsten.</li>
+              <li>Verbinden van businessstrategie, IT-strategie en programmaportfolio door architectuurgovernance en besluitvormingsprocessen te ontwerpen en begeleiden.</li>
+              <li>Gecertificeerd ArchiMate Practitioner; modelleren en communiceren van architectuurbeelden op executive niveau.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-company">Vitens</div>
+            <div class="job-period">jan 2023 &ndash; dec 2024</div>
+          </div>
+          <div class="job-role">Senior Enterprise Architect (interim)</div>
+          <div class="job-env">Drinkwaterbedrijf &middot; OT/IT-convergentie &middot; SAP S/4HANA</div>
+          <div class="job-desc">
+            <ul>
+              <li>Enterprise Architect voor het programma &lsquo;Toekomstbestendige Informatievoorziening&rsquo; gericht op vervanging van kernsystemen en modernisering van het IT-landschap.</li>
+              <li>Architectuurkaders ontwikkeld voor OT/IT-integratie en cloud-adoptie.</li>
+              <li>Stakeholdermanagement richting directie, proceseigenaren en leveranciers; architectuurvisies vertaald naar concrete projectplannen.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-company">Volksbank</div>
+            <div class="job-period">jan 2021 &ndash; dec 2022</div>
+          </div>
+          <div class="job-role">Senior Enterprise Architect (interim)</div>
+          <div class="job-env">Financieel &middot; SNS / ASN Bank / RegioBank &middot; SAFe &middot; IT-consolidatie</div>
+          <div class="job-desc">
+            <ul>
+              <li>Enterprise Architect voor IT-consolidatie en platform-harmonisatie binnen de Volksbank-groep.</li>
+              <li>Architectuurvisie en transitiepaden ontwikkeld voor digitale banking en consolidatie van kernsystemen.</li>
+              <li>Werkzaam in een SAFe-omgeving; bijgedragen aan architectuurgovernance op ART- en portfolioniveau.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-company">Vopak</div>
+            <div class="job-period">jan 2019 &ndash; dec 2020</div>
+          </div>
+          <div class="job-role">Senior Enterprise / Domein Architect (interim)</div>
+          <div class="job-env">Tankopslag &middot; Logistiek &middot; ERP-transformatie &middot; Internationaal</div>
+          <div class="job-desc">
+            <ul>
+              <li>Domein- en enterprise architect bij Vopak voor de globale ERP-modernisering (SAP) en digitale transformatie van terminal operations.</li>
+              <li>Architectuurkaders ontworpen voor integratielaag tussen terminalsystemen, SAP en externe partijen.</li>
+              <li>Samengewerkt met internationale teams (Nederland, Singapore, Houston) aan architectuurgovernance en besluitvorming.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-header">
+            <div class="job-company">Strukton</div>
+            <div class="job-period">jan 2017 &ndash; dec 2018</div>
+          </div>
+          <div class="job-role">Enterprise Architect (interim)</div>
+          <div class="job-env">Bouw &amp; Infra &middot; ERP &middot; BI &middot; IT-strategie</div>
+          <div class="job-desc">
+            <ul>
+              <li>Enterprise Architect voor het opstellen van de Enterprise Architectuur en IT-strategie.</li>
+              <li>Architectuurvisie, principes en roadmap ontwikkeld inclusief integratie van BI- en ERP-trajecten.</li>
+              <li>Aansturing van architectuurteam en begeleiding van projectarchitecten.</li>
+            </ul>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="main-section">
+        <h2 class="section-title">Cursussen &amp; Trainingen</h2>
+        <div>
+          <span class="tag">ArchiMate (Open Group)</span>
+          <span class="tag">TOGAF Foundation</span>
+          <span class="tag">SAFe 2 Agilist</span>
+          <span class="tag">ITIL Foundation</span>
+          <span class="tag">Prince2 Foundation</span>
+          <span class="tag">Scrum Master</span>
+          <span class="tag">eTOM Introductie</span>
+          <span class="tag">RUP Practitioner</span>
+          <span class="tag">CBD</span>
+          <span class="tag">UML</span>
+          <span class="tag">SOA Design Patterns</span>
+          <span class="tag">Enterprise Architecture (Sogeti)</span>
+          <span class="tag">Lean IT</span>
+        </div>
+      </section>
+
+      <section class="main-section">
+        <h2 class="section-title">Eerdere werkgeschiedenis (2007&ndash;2016)</h2>
+        <div class="ow-grid">
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">TenneT TSO</span><span class="ow-period">okt 2012 – jun 2016</span></div><div class="ow-role">Solution Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">LogicX</span><span class="ow-period">maa 2013 – jan 2014</span></div><div class="ow-role">Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">FullFact</span><span class="ow-period">maa – jul 2012</span></div><div class="ow-role">Architect (fusie audit &amp; doelarchitectuur)</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Friesland Campina</span><span class="ow-period">jan 2012</span></div><div class="ow-role">Integratie Architect (ISA 95)</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">PostNL</span><span class="ow-period">aug 2011 – maa 2012</span></div><div class="ow-role">Architect (B2B/B2C kanalen)</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Pearle Benelux</span><span class="ow-period">feb – jul 2011</span></div><div class="ow-role">Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">3RO – Reclassering NL</span><span class="ow-period">jun 2010 – jan 2011</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Fokker Elmo</span><span class="ow-period">jul 2010 – jan 2011</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">NS</span><span class="ow-period">jan – jun 2010</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Transavia</span><span class="ow-period">jun 2009 – jan 2010</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Pharmos</span><span class="ow-period">jan – jun 2009</span></div><div class="ow-role">Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">ING</span><span class="ow-period">aug 2007 – jan 2009</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Gemeente Amsterdam</span><span class="ow-period">2007</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Provincie Noord-Brabant</span><span class="ow-period">2007</span></div><div class="ow-role">Enterprise Architect</div></div>
+          <div class="ow-item"><div class="ow-top"><span class="ow-company">Diverse bedrijven</span><span class="ow-period">1989 – 2007</span></div><div class="ow-role">Ontwikkelaar, Analist, Architect</div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+</body>
+</html>
